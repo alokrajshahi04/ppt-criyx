@@ -1518,3 +1518,51 @@ select.form-control {
     grid-template-columns: 1fr;
   }
 }
+/* Keep native presentation controls reachable on narrow screens. */
+.overview-item { text-align: left; font: inherit; color: inherit; }
+.nav-bar { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .nav-center { display: none; }
+  .presentation-container { height: 100dvh; }
+  .overview-content { max-width: 100%; }
+  .slide-content > * { flex-shrink: 0; min-width: 0; }
+  .timeline-bar { width: 100% !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.active { animation: none; transition: none; }
+}
+
+/* A separate print layout, independent of the on-screen active slide. */
+@page { size: 320mm 180mm; margin: 0; }
+@media print {
+  :root { color-scheme: light; }
+  html, body, .presentation-container, .slides-container {
+    display: block; position: static; height: auto; width: auto;
+    overflow: visible; background: white; box-shadow: none;
+  }
+  .nav-bar, .slide-overview, .cta-buttons, #slide-announcer { display: none !important; }
+  .slide, .slide.active, .slide.prev {
+    position: relative; inset: auto; opacity: 1; transform: none;
+    display: block; animation: none; transition: none; height: 179mm;
+    break-after: page; break-inside: avoid; box-shadow: none;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+    overflow: visible; background: white;
+  }
+  .slide:last-child { break-after: auto; }
+  .slide-content {
+    display: flex; justify-content: center; height: 100%;
+    width: 100%; overflow: visible; padding: 8mm 10mm;
+  }
+  .slide-content:not(.title-slide) { zoom: .83; height: 100%; width: 100%; }
+  .roadmap-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .phase-header { flex-wrap: wrap; gap: 8px; }
+  .slide-content h1 { margin: 0 0 18px; }
+  .slide-content > * { flex-shrink: 0; }
+  .slide-content:not(.title-slide) * { color: #13222a; }
+  .slide-content:not(.title-slide) :is(.timeline-bar, .phase-number, .logo-placeholder) { color: white; }
+  .slide::after {
+    content: attr(data-slide); position: absolute; bottom: 3mm; right: 6mm;
+    font-size: 9pt; color: #406269;
+  }
+}

@@ -11,9 +11,9 @@
         <!-- Navigation Bar -->
         <nav class="nav-bar">
             <div class="nav-left">
-                <button class="nav-btn" id="prevBtn">←</button>
+                <button class="nav-btn" id="prevBtn" aria-label="Previous slide">←</button>
                 <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">13</span></span>
-                <button class="nav-btn" id="nextBtn">→</button>
+                <button class="nav-btn" id="nextBtn" aria-label="Next slide">→</button>
             </div>
             <div class="nav-center">
                 <div class="progress-bar">
@@ -26,23 +26,23 @@
         </nav>
 
         <!-- Slide Overview (Hidden by default) -->
-        <div class="slide-overview hidden" id="slideOverview">
+        <div role="dialog" aria-modal="true" aria-label="Presentation overview" class="slide-overview hidden" id="slideOverview">
             <div class="overview-content">
                 <h3>Presentation Overview</h3>
                 <div class="overview-grid">
-                    <div class="overview-item" data-slide="1">1. Title Slide</div>
-                    <div class="overview-item" data-slide="2">2. About Criyx.com</div>
-                    <div class="overview-item" data-slide="3">3. Compass Challenges</div>
-                    <div class="overview-item" data-slide="4">4. AI Opportunity</div>
-                    <div class="overview-item" data-slide="5">5. AI Agent Architecture</div>
-                    <div class="overview-item" data-slide="6">6. Sales Operations</div>
-                    <div class="overview-item" data-slide="7">7. Financial Operations</div>
-                    <div class="overview-item" data-slide="8">8. HR Operations</div>
-                    <div class="overview-item" data-slide="9">9. Customer Experience</div>
-                    <div class="overview-item" data-slide="10">10. Implementation</div>
-                    <div class="overview-item" data-slide="11">11. Expected ROI</div>
-                    <div class="overview-item" data-slide="12">12. Why Criyx.com</div>
-                    <div class="overview-item" data-slide="13">13. Next Steps</div>
+                    <button type="button" class="overview-item" data-slide="1">1. Title Slide</button>
+                    <button type="button" class="overview-item" data-slide="2">2. About Criyx.com</button>
+                    <button type="button" class="overview-item" data-slide="3">3. Compass Challenges</button>
+                    <button type="button" class="overview-item" data-slide="4">4. AI Opportunity</button>
+                    <button type="button" class="overview-item" data-slide="5">5. AI Agent Architecture</button>
+                    <button type="button" class="overview-item" data-slide="6">6. Sales Operations</button>
+                    <button type="button" class="overview-item" data-slide="7">7. Financial Operations</button>
+                    <button type="button" class="overview-item" data-slide="8">8. HR Operations</button>
+                    <button type="button" class="overview-item" data-slide="9">9. Customer Experience</button>
+                    <button type="button" class="overview-item" data-slide="10">10. Implementation</button>
+                    <button type="button" class="overview-item" data-slide="11">11. Expected ROI</button>
+                    <button type="button" class="overview-item" data-slide="12">12. Why Criyx.com</button>
+                    <button type="button" class="overview-item" data-slide="13">13. Next Steps</button>
                 </div>
                 <button class="btn btn--primary" id="closeOverview">Close Overview</button>
             </div>
@@ -500,8 +500,8 @@
         <h3>Ready to Transform Compass.com?</h3>
         <p>Book a personalized demo and see AI in action</p>
         <div class="cta-buttons">
-          <button class="btn btn--primary">Schedule Demo</button>
-          <button class="btn btn--secondary">Download Proposal</button>
+          <a class="btn btn--primary" href="mailto:partnerships@criyx.com?subject=Demo%20request">Draft demo request</a>
+          <button id="printDeck" class="btn btn--secondary">Print / Save PDF</button>
         </div>
       </div>
     </div>

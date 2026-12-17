@@ -2,8 +2,8 @@
 class PresentationApp {
     constructor() {
         this.currentSlide = 1;
-        this.totalSlides = 13;
         this.slides = document.querySelectorAll('.slide');
+        this.totalSlides = this.slides.length;
         this.isTransitioning = false;
         
         this.initializeElements();
@@ -29,7 +29,7 @@ class PresentationApp {
         this.overviewItems = document.querySelectorAll('.overview-item');
         
         // CTA buttons
-        this.ctaButtons = document.querySelectorAll('.cta-buttons .btn');
+        this.printDeck = document.getElementById('printDeck');
     }
     
     bindEvents() {
@@ -42,7 +42,7 @@ class PresentationApp {
         // Overview items
         this.overviewItems.forEach(item => {
             item.addEventListener('click', (e) => {
-                const slideNumber = parseInt(e.target.dataset.slide);
+                const slideNumber = Number(e.currentTarget.dataset.slide);
                 this.goToSlide(slideNumber);
                 this.hideOverview();
             });
@@ -55,7 +55,7 @@ class PresentationApp {
         this.bindTouchEvents();
         
         // CTA buttons
-        this.bindCTAEvents();
+        this.printDeck.addEventListener('click', () => window.print());
         
         // Close overview on background click
         this.slideOverview.addEventListener('click', (e) => {
@@ -97,31 +97,8 @@ class PresentationApp {
         });
     }
     
-    bindCTAEvents() {
-        this.ctaButtons.forEach(button => {
-            button.addEventListener('click', (e) => {
-                const buttonText = e.target.textContent.trim();
-                
-                if (buttonText === 'Schedule Demo') {
-                    this.handleScheduleDemo();
-                } else if (buttonText === 'Download Proposal') {
-                    this.handleDownloadProposal();
-                }
-            });
-        });
-    }
-    
-    handleScheduleDemo() {
-        // Simulate scheduling demo action
-        alert('Thank you for your interest! A Criyx.com representative will contact you within 24 hours to schedule your personalized demo.');
-    }
-    
-    handleDownloadProposal() {
-        // Simulate downloading proposal
-        alert('Thank you! Your detailed proposal is being prepared and will be sent to your email shortly.');
-    }
-    
     handleKeyboard(e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
         // Prevent navigation when overview is open
         if (!this.slideOverview.classList.contains('hidden')) {
             if (e.key === 'Escape') {
@@ -130,6 +107,7 @@ class PresentationApp {
             return;
         }
         
+        if (e.key === ' ' && e.target.closest?.('button, a, input, textarea')) return;
         switch (e.key) {
             case 'ArrowRight':
             case ' ':
@@ -175,7 +153,7 @@ class PresentationApp {
     }
     
     goToSlide(slideNumber) {
-        if (this.isTransitioning || slideNumber === this.currentSlide || 
+        if (!Number.isInteger(slideNumber) || this.isTransitioning || slideNumber === this.currentSlide ||
             slideNumber < 1 || slideNumber > this.totalSlides) {
             return;
         }
@@ -215,6 +193,7 @@ class PresentationApp {
     }
     
     updateUI() {
+        this.slides.forEach((slide, index) => { slide.inert = index !== this.currentSlide - 1; });
         // Update slide counter
         this.currentSlideSpan.textContent = this.currentSlide;
         this.totalSlidesSpan.textContent = this.totalSlides;
@@ -238,12 +217,16 @@ class PresentationApp {
     }
     
     showOverview() {
+        this.slidesContainer.inert = true;
+        document.querySelector('.nav-bar').inert = true;
         this.slideOverview.classList.remove('hidden');
         // Focus on close button for accessibility
         this.closeOverviewBtn.focus();
     }
     
     hideOverview() {
+        this.slidesContainer.inert = false;
+        document.querySelector('.nav-bar').inert = false;
         this.slideOverview.classList.add('hidden');
         // Return focus to overview button
         this.overviewBtn.focus();
@@ -373,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Add fullscreen functionality
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'F11' || (e.key === 'f' && e.ctrlKey)) {
+        if (e.key === 'F11') {
             e.preventDefault();
             toggleFullscreen();
         }
@@ -389,22 +372,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    // Add print functionality
-    window.addEventListener('beforeprint', () => {
-        // Show all slides for printing
-        document.querySelectorAll('.slide').forEach(slide => {
-            slide.style.position = 'static';
-            slide.style.opacity = '1';
-            slide.style.transform = 'none';
-            slide.style.pageBreakAfter = 'always';
-        });
-    });
-    
-    window.addEventListener('afterprint', () => {
-        // Restore original slide styles
-        location.reload();
-    });
-    
+    // Print layout lives entirely in CSS; closing the dialog preserves the current slide.
+
     // Add slide notes functionality (for presenter mode)
     const slideNotes = {
         1: "Welcome to our AI automation proposal for Compass.com. Today we'll show how Criyx.com can transform your operations.",
